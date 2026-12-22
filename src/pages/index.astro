@@ -243,17 +243,25 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .hero-animate {
+    max-width: 100%;
+    min-width: 0;
   }
 
   .hero-title {
     margin: 1.15rem 0 1.05rem;
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(2.85rem, 6.2vw, 4.65rem);
+    font-size: clamp(2.5rem, 6.2vw, 4.65rem);
     line-height: 1.03;
     letter-spacing: -0.022em;
     color: var(--text-primary);
     max-width: 14ch;
+    overflow-wrap: break-word;
   }
 
   .hero-title .muted-line {
@@ -262,10 +270,11 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
 
   .hero-subtitle {
     margin: 0 0 1.85rem;
-    font-size: clamp(1rem, 1.45vw, 1.12rem);
+    font-size: clamp(0.98rem, 1.45vw, 1.12rem);
     line-height: 1.62;
     color: var(--text-secondary);
     max-width: 50ch;
+    overflow-wrap: break-word;
   }
 
   .hero-actions {
@@ -275,25 +284,71 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
     width: 100%;
   }
 
-  @media (max-width: 479px) {
-    .hero-actions .btn {
-      width: 100%;
-    }
-  }
-
   .hero-meta {
     margin: 1rem 0 0;
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
+    line-height: 1.55;
     color: var(--text-secondary);
+    max-width: 100%;
+    overflow-wrap: break-word;
   }
 
   .hero-visual {
-    padding: clamp(1.35rem, 3vw, 2rem);
+    padding: clamp(1rem, 3vw, 2rem);
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
     background-color: var(--surface-alt);
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding-block: 2.25rem 2.75rem;
+    }
+
+    .hero-copy {
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-copy .eyebrow-pill {
+      font-size: 0.64rem;
+      letter-spacing: 0.07em;
+      padding: 0.36rem 0.68rem;
+    }
+
+    .hero-title {
+      margin-inline: auto;
+      max-width: 13ch;
+    }
+
+    .hero-subtitle {
+      margin-inline: auto;
+      max-width: 38ch;
+    }
+
+    .hero-actions {
+      justify-content: center;
+      max-width: 340px;
+      margin-inline: auto;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+
+    .hero-meta {
+      margin-inline: auto;
+      max-width: 34ch;
+      text-align: center;
+      font-size: 0.66rem;
+    }
   }
 
   /* Trust Strip */
@@ -318,9 +373,10 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
   .trust-item {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    padding: 1.15rem 1rem 1.15rem 0;
+    gap: 0.6rem;
+    padding: 1.05rem 0.75rem 1.05rem 0;
     border-bottom: 1px solid var(--border);
+    min-width: 0;
   }
 
   @media (min-width: 820px) {
@@ -342,7 +398,8 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
       border-bottom: none;
     }
     .trust-item:nth-child(even) {
-      padding-left: 1rem;
+      padding-left: 0.85rem;
+      padding-right: 0;
       border-left: 1px solid var(--border);
     }
   }
@@ -353,14 +410,24 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
     color: var(--text-secondary);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
   }
 
   .trust-label {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--text-primary);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  @media (max-width: 420px) {
+    .trust-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.02em;
+    }
   }
 
   /* 3-Step Install Guide */
@@ -385,6 +452,7 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
+    min-width: 0;
     transition: border-color 180ms ease, background-color 220ms ease;
   }
 
@@ -456,6 +524,7 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    min-width: 0;
     transition: border-color 180ms ease, transform 220ms var(--ease-editorial), background-color 220ms ease;
   }
 
