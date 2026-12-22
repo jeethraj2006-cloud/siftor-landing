@@ -4,10 +4,7 @@
 
 <div class="deck-shell" id="siftor-deck" aria-label="Interactive Siftor swipe card preview">
   <div class="deck-topbar">
-    <span class="deck-topbar-label">
-      <span class="deck-live-dot" aria-hidden="true"></span>
-      Interactive Demo · Try Swiping
-    </span>
+    <span class="deck-topbar-label">Sample Inbox · Drag or click buttons</span>
     <span class="deck-counter" id="deck-counter">1 / 5</span>
   </div>
 
@@ -101,13 +98,6 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-  }
-
-  .deck-live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background-color: var(--accent);
   }
 
   .deck-counter {
@@ -299,6 +289,7 @@
     font-size: 0.68rem;
     color: var(--text-secondary);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .card-sender-row {

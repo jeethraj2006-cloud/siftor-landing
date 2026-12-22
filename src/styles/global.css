@@ -45,7 +45,7 @@
   --shadow-card: 0 18px 40px -24px rgba(28, 26, 23, 0.22), 0 2px 6px -2px rgba(28, 26, 23, 0.06);
   --shadow-card-back: 0 10px 24px -18px rgba(28, 26, 23, 0.16);
 
-  --header-bg: rgba(243, 240, 232, 0.88);
+  --header-bg: #F3F0E8;
   --toast-bg: #1C1A17;
   --toast-text: #F3F0E8;
   --toast-border: #3A352F;
@@ -112,7 +112,7 @@ html[data-theme='dark'] {
   --shadow-card: 0 22px 44px -22px rgba(0, 0, 0, 0.60), 0 2px 8px -2px rgba(0, 0, 0, 0.35);
   --shadow-card-back: 0 12px 28px -18px rgba(0, 0, 0, 0.45);
 
-  --header-bg: rgba(28, 26, 23, 0.88);
+  --header-bg: #1C1A17;
   --toast-bg: #FAF8F4;
   --toast-text: #1C1A17;
   --toast-border: #D8D2C5;
@@ -205,11 +205,7 @@ button {
 }
 
 .eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background-color: var(--accent);
-  flex-shrink: 0;
+  display: none;
 }
 
 /* Buttons */
@@ -270,8 +266,6 @@ button {
   top: 0;
   z-index: 40;
   background-color: var(--header-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   transition: background-color 220ms ease, border-color 220ms ease;
 }
@@ -486,9 +480,8 @@ html[data-theme='dark'] .theme-toggle .label-dark {
   color: var(--text-primary);
 }
 
-.section-title em {
-  font-style: italic;
-  color: var(--accent);
+.section-title .muted-line {
+  color: var(--text-secondary);
 }
 
 .section-subtitle {
