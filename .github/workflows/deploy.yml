@@ -1,0 +1,54 @@
+name: Deploy Siftor
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: siftor-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.repository == 'jeethraj2006-cloud/siftor-landing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publish Worker assets
+        env:
+          CLOUDFLARE_ACCOUNT_ID: e05659ba46c1df55f674bcf28531f9a4
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: bash
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN missing. Checking the existing deployment only."
+            exit 0
+          fi
+          upload=$(npx --yes wrangler@4.73.0 versions upload --name siftor-landing --assets dist --compatibility-date 2026-01-01 | tee /dev/stderr)
+          version=$(grep -oE 'Worker Version ID: [0-9a-f-]{36}' <<< "$upload" | cut -d' ' -f4)
+          npx --yes wrangler@4.73.0 versions deploy "$version@100%" --name siftor-landing --yes
+      - name: Verify published files
+        shell: bash
+        run: |
+          while IFS= read -r -d '' file; do
+            path=${file#dist/}
+            echo "Checking $path"
+            for attempt in {1..6}; do
+              if curl -fsSL "https://siftor.icronic.dev/${path%index.html}" | cmp "$file" -; then break; fi
+              if [[ $attempt == 6 ]]; then exit 1; fi
+              sleep 5
+            done
+          done < <(find dist -type f -print0)
