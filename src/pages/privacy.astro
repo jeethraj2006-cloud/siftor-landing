@@ -49,16 +49,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <section class="policy-card reveal" style="--reveal-delay: 0ms;">
           <h2>1. Zero Backend Servers</h2>
           <p>
-            Siftor runs entirely on your Android device (package ID{' '}
-            <code>com.jeeth.siftor</code>). When you connect your Gmail account, the app talks
-            directly to Google's official Gmail API over HTTPS from your phone. There is no Siftor
-            server, database, analytics relay, or proxy sitting between you and Google.
+            Siftor runs entirely on your Android device (package ID <code>com.jeeth.siftor</code>).
+            When you connect your Gmail account, the app talks directly to Google's official Gmail
+            API over HTTPS from your phone. There is no Siftor server, database, analytics relay, or
+            proxy sitting between you and Google.
           </p>
           <p>
             All email sorting—including priority classification via{' '}
             <code>EmailPriorityScorer</code>, reply-history checks, and{' '}
             <code>List-Unsubscribe</code> header detection—executes locally on your device using
-            transparent, deterministic rules.
+            transparent, rule-based logic.
           </p>
         </section>
 
@@ -314,11 +314,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .policy-card code {
     font-family: var(--font-mono);
     font-size: 0.82em;
-    padding: 0.08rem 0.34rem;
+    padding: 0.06rem 0.26rem;
     background-color: var(--surface-alt);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     color: var(--text-primary);
+    white-space: nowrap;
   }
 
   .policy-link {

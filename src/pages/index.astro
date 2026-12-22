@@ -91,10 +91,10 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
           <span class="eyebrow-dot" aria-hidden="true"></span>
           Quick Setup
         </span>
-        <h2 class="section-title">Install in under a <em>minute</em>.</h2>
+        <h2 class="section-title">Install the APK in three <em>steps</em>.</h2>
         <p class="section-subtitle">
-          No Play Store waiting line. Grab the signed release APK straight from GitHub Releases and
-          start swiping immediately.
+          Siftor ships directly from GitHub Releases rather than the Play Store. Grab the signed
+          APK and try it in Demo Mode before connecting Gmail.
         </p>
       </div>
 
@@ -103,8 +103,8 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
           <span class="step-number">01 / DOWNLOAD APK</span>
           <h3 class="step-title">Fetch the release build</h3>
           <p class="step-copy">
-            Tap <strong>Download Android APK</strong> above to download the latest
-            <code>app-release.apk</code> directly from GitHub Releases.
+            Tap <strong>Download Android APK</strong> above to save
+            <code>app-release.apk</code> straight from GitHub Releases.
           </p>
         </article>
 
@@ -112,17 +112,17 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
           <span class="step-number">02 / ALLOW FROM BROWSER</span>
           <h3 class="step-title">Approve unknown installs</h3>
           <p class="step-copy">
-            When Android prompts you, enable <strong>Install unknown apps</strong> for your browser
-            once—standard for direct open-source APKs.
+            When Android asks, allow <strong>Install unknown apps</strong> for your browser once.
+            That is normal for sideloaded open-source APKs.
           </p>
         </article>
 
         <article class="step-card reveal" style="--reveal-delay: 160ms;">
           <span class="step-number">03 / INSTALL &amp; OPEN</span>
-          <h3 class="step-title">Swipe in Demo or Gmail</h3>
+          <h3 class="step-title">Start in Demo or Gmail</h3>
           <p class="step-copy">
-            Open Siftor to explore <strong>Demo Mode</strong> right away with realistic sample
-            threads, or connect Gmail directly from your phone.
+            Open Siftor to swipe through sample threads in <strong>Demo Mode</strong> right away, or
+            sign in to Gmail directly on your phone.
           </p>
         </article>
       </div>
@@ -137,10 +137,10 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
           <span class="eyebrow-dot" aria-hidden="true"></span>
           How Siftor Works
         </span>
-        <h2 class="section-title">Calm triage, built for <em>one thumb</em>.</h2>
+        <h2 class="section-title">Swipe through Gmail, one <em>card</em> at a time.</h2>
         <p class="section-subtitle">
-          An editorial reading experience paired with crisp gesture physics and transparent,
-          deterministic sorting rules.
+          Built for Android with three swipe actions, readable sorting rules, and no servers of our
+          own.
         </p>
       </div>
 
@@ -213,14 +213,15 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
             <span class="eyebrow-dot" aria-hidden="true"></span>
             Open Source · Free Forever
           </span>
-          <h2 class="cta-title">Ready to clear the noise?</h2>
+          <h2 class="cta-title">Try Siftor on Android.</h2>
           <p class="cta-subtitle">
-            Download the latest Android release and inspect every line of source code on GitHub.
+            Download the latest release APK or read the full Flutter source code on GitHub before
+            installing.
           </p>
         </div>
         <div class="cta-actions">
           <a href={apkUrl} class="btn btn-primary">Download Android APK</a>
-          <a href="/privacy" class="btn btn-secondary">Privacy Details</a>
+          <a href="/privacy" class="btn btn-secondary">Read Privacy Policy</a>
         </div>
       </div>
     </div>
@@ -402,10 +403,11 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
 
   .step-number {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 500;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.06em;
     color: var(--accent-text);
+    white-space: nowrap;
   }
 
   .step-title {
@@ -432,11 +434,12 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
   .step-copy code {
     font-family: var(--font-mono);
     font-size: 0.8em;
-    padding: 0.1rem 0.35rem;
+    padding: 0.08rem 0.28rem;
     background-color: var(--surface-alt);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     color: var(--text-primary);
+    white-space: nowrap;
   }
 
   /* Feature Cards */
@@ -514,11 +517,12 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
   .feature-copy code {
     font-family: var(--font-mono);
     font-size: 0.8em;
-    padding: 0.08rem 0.32rem;
+    padding: 0.08rem 0.28rem;
     background-color: var(--surface-alt);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     color: var(--text-primary);
+    white-space: nowrap;
   }
 
   .swipe-legend {

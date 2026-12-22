@@ -379,16 +379,25 @@
     justify-content: space-between;
     gap: 0.5rem;
     font-family: var(--font-mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.06em;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--text-secondary);
   }
 
-  .card-signal {
+  .card-signal,
+  .card-hint {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 420px) {
+    .card-footer {
+      font-size: 0.58rem;
+      letter-spacing: 0.03em;
+    }
   }
 
   /* Empty / Inbox Zero State */
@@ -574,8 +583,8 @@
         email: 'maya.patel@fastmail.com',
         subject: 'Dinner Thursday near the park?',
         body: 'Hey! It feels like ages since we caught up properly. Are you free this Thursday around 7:00 PM? That little ramen place on Alder Street finally opened their heated patio, and they don’t do huge queues midweek.',
-        signal: 'On-device score: Tier 1',
-        hint: 'Drag ← / ↓ / →',
+        signal: 'Tier 1 · Human',
+        hint: 'Drag ← ↓ →',
       },
       {
         id: 'otp',
@@ -588,8 +597,8 @@
         email: 'no-reply@auth.signalvault.io',
         subject: 'Your one-time login code: 482 917',
         body: 'Use the verification code (OTP) below to finish signing in on your Android device: 482 917. This code expires in 10 minutes. If you didn’t request this sign-in, you can safely ignore this message.',
-        signal: 'Time-sensitive rule match',
-        hint: 'Drag ← / ↓ / →',
+        signal: 'OTP rule match',
+        hint: 'Drag ← ↓ →',
       },
       {
         id: 'david',
@@ -602,8 +611,8 @@
         email: 'd.chen@harborline.co',
         subject: 'Quick check on Q1 onboarding checklist',
         body: 'Product is asking for a quick sanity check on the updated onboarding copy before we lock the release branch at 4:00 PM today. A short reply confirming whether we’re good to ship is plenty.',
-        signal: 'Known reply history',
-        hint: 'Drag ← / ↓ / →',
+        signal: 'Reply history',
+        hint: 'Drag ← ↓ →',
       },
       {
         id: 'newsletter',
@@ -616,8 +625,8 @@
         email: 'digest@weekendcompiler.news',
         subject: 'Issue #184: Local-first apps & calm software',
         body: 'In this week’s issue: why indie mobile apps are ditching central cloud sync for direct device storage, spring physics curves that feel natural under a thumb, and open-source serif pairings.',
-        signal: 'List-Unsubscribe detected',
-        hint: 'Swipe ↓ to unsub',
+        signal: 'List-Unsubscribe',
+        hint: 'Swipe ↓ unsub',
       },
       {
         id: 'promo',
@@ -630,8 +639,8 @@
         email: 'newsletter@northloom.shop',
         subject: 'Final hours: 30% off autumn wool overshirts',
         body: 'Our seasonal sale closes tonight at midnight. Take 30% off heavyweight merino layers, waxed field jackets, and relaxed twill trousers. Use promo code AUTUMN30 at checkout.',
-        signal: 'Bulk sender header',
-        hint: 'Swipe ↓ to unsub',
+        signal: 'Bulk header',
+        hint: 'Swipe ↓ unsub',
       },
     ];
 
@@ -676,7 +685,7 @@
         '<p class="card-body">' + data.body + '</p>' +
         '<div class="card-footer">' +
         '  <span class="card-signal">' + data.signal + '</span>' +
-        '  <span>' + data.hint + '</span>' +
+        '  <span class="card-hint">' + data.hint + '</span>' +
         '</div>';
       return el;
     }
@@ -691,7 +700,7 @@
         '  </svg>' +
         '</div>' +
         '<h3 class="inbox-zero-title">Inbox zero.</h3>' +
-        '<p class="inbox-zero-copy">Five emails triaged in seconds—without a single byte leaving your device.</p>' +
+        '<p class="inbox-zero-copy">All five sample threads cleared locally—nothing left your browser.</p>' +
         '<button type="button" class="btn btn-secondary" id="deck-reset-btn">Reset Demo Deck</button>';
       var resetBtn = el.querySelector('#deck-reset-btn');
       if (resetBtn) {

@@ -109,20 +109,36 @@ const canonicalURL = new URL(canonicalPath, Astro.site ?? 'https://siftor.icroni
         var observer = new IntersectionObserver(
           function (entries, obs) {
             entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
+              if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
                 entry.target.classList.add('is-visible');
                 obs.unobserve(entry.target);
               }
             });
           },
           {
-            threshold: 0.12,
-            rootMargin: '0px 0px -36px 0px',
+            threshold: 0.08,
+            rootMargin: '0px 0px -24px 0px',
           }
         );
 
+        var revealPassed = function () {
+          var cutoff = window.innerHeight + 20;
+          reveals.forEach(function (el) {
+            if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= cutoff) {
+              el.classList.add('is-visible');
+              observer.unobserve(el);
+            }
+          });
+        };
+
         reveals.forEach(function (el) {
           observer.observe(el);
+        });
+
+        revealPassed();
+        window.addEventListener('scroll', revealPassed, { passive: true });
+        window.addEventListener('hashchange', function () {
+          requestAnimationFrame(revealPassed);
         });
       })();
     </script>
