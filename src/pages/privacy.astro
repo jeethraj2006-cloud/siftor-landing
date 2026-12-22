@@ -1,0 +1,337 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — Siftor"
+  description="Plain-English privacy policy for Siftor, including zero-server architecture, in-memory Gmail tokens, and Google API Services Limited Use Disclosure."
+  canonicalPath="/privacy"
+>
+  <article class="privacy-page">
+    <div class="container privacy-container">
+      <header class="privacy-header hero-animate" style="--delay: 40ms;">
+        <span class="eyebrow eyebrow-pill">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          PRIVACY POLICY · UPDATED DECEMBER 2026
+        </span>
+
+        <h1 class="privacy-title">
+          Zero-Server <em>Privacy</em>
+        </h1>
+
+        <p class="privacy-lead">
+          Siftor is designed so your inbox stays strictly between Google and your phone. We cannot
+          read, store, sell, or train AI models on your emails—because we don't operate any backend
+          servers at all.
+        </p>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="summary-kicker">Backend Servers</span>
+            <span class="summary-value">None (0)</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-kicker">OAuth Tokens</span>
+            <span class="summary-value">In-memory only</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-kicker">Data Sold</span>
+            <span class="summary-value">Never</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-kicker">AI Training</span>
+            <span class="summary-value">Never</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="privacy-body">
+        <section class="policy-card reveal" style="--reveal-delay: 0ms;">
+          <h2>1. Zero Backend Servers</h2>
+          <p>
+            Siftor runs entirely on your Android device (package ID{' '}
+            <code>com.jeeth.siftor</code>). When you connect your Gmail account, the app talks
+            directly to Google's official Gmail API over HTTPS from your phone. There is no Siftor
+            server, database, analytics relay, or proxy sitting between you and Google.
+          </p>
+          <p>
+            All email sorting—including priority classification via{' '}
+            <code>EmailPriorityScorer</code>, reply-history checks, and{' '}
+            <code>List-Unsubscribe</code> header detection—executes locally on your device using
+            transparent, deterministic rules.
+          </p>
+        </section>
+
+        <section class="policy-card reveal" style="--reveal-delay: 50ms;">
+          <h2>2. In-Memory Gmail Session Tokens</h2>
+          <p>
+            When you sign in with Google, Siftor requests only the Gmail permissions needed to read
+            inbox messages, archive or label messages when you swipe, and send replies you
+            explicitly approve.
+          </p>
+          <ul>
+            <li>
+              <strong>Kept in memory only:</strong> Your active Gmail OAuth access token is held in
+              volatile device memory while you use the app and is cleared when you disconnect or
+              when the app session ends.
+            </li>
+            <li>
+              <strong>No server storage:</strong> Siftor never transmits, logs, or backs up OAuth
+              tokens or message contents to any developer-controlled server or third-party cloud.
+            </li>
+            <li>
+              <strong>Revoke anytime:</strong> You can tap <em>Disconnect Gmail</em> inside Siftor
+              or revoke access from your Google Account Security settings at any time.
+            </li>
+          </ul>
+        </section>
+
+        <section class="policy-card reveal" style="--reveal-delay: 100ms;">
+          <h2>3. No Data Sold, No Tracking, No Email Ads</h2>
+          <ul>
+            <li>We do <strong>not</strong> sell, rent, or broker your personal data or email data.</li>
+            <li>
+              We do <strong>not</strong> show personalized ads based on your emails or transfer your
+              Gmail data to advertising networks or data brokers.
+            </li>
+            <li>
+              We do <strong>not</strong> embed third-party analytics SDKs, crash telemetry trackers,
+              or behavioral profiling inside the app.
+            </li>
+          </ul>
+        </section>
+
+        <section class="policy-card reveal" style="--reveal-delay: 150ms;">
+          <h2>4. No AI Training on User Emails</h2>
+          <p>
+            Your emails, subjects, sender metadata, and drafted replies are{' '}
+            <strong>never</strong> uploaded to train, fine-tune, or evaluate any generalized AI or
+            machine-learning model. Siftor's sorting and optional reply polishing run locally on
+            your device using rule-based logic.
+          </p>
+        </section>
+
+        <section class="policy-card policy-card--highlight reveal" style="--reveal-delay: 200ms;">
+          <span class="disclosure-badge">Google OAuth Verification Disclosure</span>
+          <h2>5. Google API Services User Data Policy (Limited Use)</h2>
+          <p>
+            Siftor's use and transfer to any other app of information received from Google APIs will
+            adhere to the{' '}
+            <a
+              href="https://developers.google.com/terms/api-services-user-data-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="policy-link"
+            >
+              Google API Services User Data Policy
+            </a>
+            , including the <strong>Limited Use requirements</strong>.
+          </p>
+          <p>
+            Specifically, Google Workspace and Gmail API data accessed by Siftor is used solely to
+            provide and improve user-facing email triage features directly on the user's device. It
+            is not transferred to third parties, not used for serving advertisements, and not used
+            for credit-worthiness or lending determinations.
+          </p>
+        </section>
+
+        <section class="policy-card reveal" style="--reveal-delay: 250ms;">
+          <h2>6. Open Source &amp; Contact</h2>
+          <p>
+            Because Siftor is open source, you can verify every claim on this page directly in the
+            repository:{' '}
+            <a
+              href="https://github.com/jeethraj2006-cloud/siftor-flutter"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="policy-link"
+            >
+              github.com/jeethraj2006-cloud/siftor-flutter
+            </a>
+            .
+          </p>
+          <p>
+            If you have privacy questions or want to report a security concern, please open an
+            issue in the GitHub repository above.
+          </p>
+        </section>
+      </div>
+
+      <div class="privacy-back reveal">
+        <a href="/" class="btn btn-secondary">← Back to Siftor</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .privacy-page {
+    padding-block: clamp(2.75rem, 6vw, 4.75rem) clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .privacy-container {
+    max-width: 780px;
+  }
+
+  .privacy-header {
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.25rem;
+  }
+
+  .privacy-title {
+    margin: 1rem 0 0.85rem;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.65rem, 5.5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .privacy-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .privacy-lead {
+    margin: 0 0 1.75rem;
+    font-size: 1.04rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 60ch;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .summary-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .summary-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .summary-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .summary-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .privacy-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .policy-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.35rem, 3vw, 1.85rem);
+    transition: background-color 220ms ease, border-color 220ms ease;
+  }
+
+  .policy-card--highlight {
+    border-color: var(--accent-border);
+    background-color: var(--surface);
+  }
+
+  .disclosure-badge {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.24rem 0.55rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .policy-card h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.8vw, 1.9rem);
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .policy-card p {
+    margin: 0 0 0.85rem;
+    font-size: 0.95rem;
+    line-height: 1.66;
+    color: var(--text-body);
+  }
+
+  .policy-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .policy-card ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .policy-card li {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+
+  .policy-card strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .policy-card code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    padding: 0.08rem 0.34rem;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+  }
+
+  .policy-link {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .policy-link:hover {
+    opacity: 0.85;
+  }
+
+  .privacy-back {
+    margin-top: 2.25rem;
+  }
+</style>

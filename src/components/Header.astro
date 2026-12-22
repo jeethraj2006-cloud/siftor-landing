@@ -1,0 +1,65 @@
+---
+const pathname = Astro.url.pathname;
+const isPrivacy = pathname.startsWith('/privacy');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="wordmark" aria-label="Siftor home">
+      Siftor<span class="wordmark-dot" aria-hidden="true">.</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="/#features" class="nav-link nav-link--hide-xs">Features</a>
+      <a href="/privacy" class="nav-link" aria-current={isPrivacy ? 'page' : undefined}>Privacy</a>
+      <a
+        href="https://github.com/jeethraj2006-cloud/siftor-flutter"
+        class="nav-link nav-link--hide-xs"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+      </a>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        class="theme-toggle"
+        aria-label="Switch to Espresso dark theme"
+        aria-pressed="false"
+      >
+        <svg
+          class="icon-moon"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg
+          class="icon-sun"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4.5"></circle>
+          <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <span class="theme-toggle-label label-dark">Dark</span>
+        <span class="theme-toggle-label label-light">Light</span>
+      </button>
+    </nav>
+  </div>
+</header>

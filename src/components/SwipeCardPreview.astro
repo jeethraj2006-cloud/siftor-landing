@@ -1,0 +1,888 @@
+---
+// Interactive mock Siftor email card deck (vanilla JS, zero dependencies)
+---
+
+<div class="deck-shell" id="siftor-deck" aria-label="Interactive Siftor swipe card preview">
+  <div class="deck-topbar">
+    <span class="deck-topbar-label">
+      <span class="deck-live-dot" aria-hidden="true"></span>
+      Interactive Demo · Try Swiping
+    </span>
+    <span class="deck-counter" id="deck-counter">1 / 5</span>
+  </div>
+
+  <div class="deck-stage" id="deck-stage">
+    <!-- Cards are hydrated cleanly by vanilla JS below -->
+    <noscript>
+      <article class="email-card email-card--static">
+        <div class="card-meta-row">
+          <span class="priority-badge priority-badge--human">Direct Human</span>
+          <span class="card-time">10:42 AM</span>
+        </div>
+        <div class="card-sender-row">
+          <div class="card-avatar" style="background-color: #2E6F4E;">MP</div>
+          <div class="card-sender-info">
+            <p class="card-sender-name">Maya Patel</p>
+            <p class="card-sender-email">maya.patel@fastmail.com</p>
+          </div>
+        </div>
+        <h3 class="card-subject">Dinner Thursday near the park?</h3>
+        <p class="card-body">
+          Hey! It feels like ages since we caught up properly. Are you free this Thursday around
+          7:00 PM? That little ramen place on Alder Street finally opened their heated patio.
+        </p>
+      </article>
+    </noscript>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="deck-toast-wrap" aria-live="polite" aria-atomic="true">
+    <div class="deck-toast" id="deck-toast" hidden></div>
+  </div>
+
+  <!-- Tactile Action Bar -->
+  <div class="deck-controls" role="group" aria-label="Swipe actions">
+    <button type="button" class="action-btn action-btn--later" data-action="later" title="Save for Later (Swipe Left)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"></path>
+      </svg>
+      <span>Later</span>
+    </button>
+
+    <button type="button" class="action-btn action-btn--undo" data-action="undo" id="deck-undo" title="Undo last swipe" disabled>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7v6h6"></path>
+        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6.36 2.64L3 13"></path>
+      </svg>
+      <span class="sr-only">Undo</span>
+    </button>
+
+    <button type="button" class="action-btn action-btn--unsub" data-action="unsub" title="Unsubscribe (Swipe Down)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14M19 12l-7 7-7-7"></path>
+      </svg>
+      <span>Unsub</span>
+    </button>
+
+    <button type="button" class="action-btn action-btn--done" data-action="done" title="Done / Archive (Swipe Right)">
+      <span>Done</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<style is:global>
+  .deck-shell {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .deck-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .deck-topbar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .deck-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--accent);
+  }
+
+  .deck-counter {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  .deck-stage {
+    position: relative;
+    height: 368px;
+    width: 100%;
+  }
+
+  .email-card {
+    position: absolute;
+    inset: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem 1.35rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    box-shadow: var(--shadow-card);
+    transform-origin: 50% 80%;
+    will-change: transform, opacity;
+    transition:
+      transform 420ms var(--ease-spring),
+      opacity 320ms ease,
+      box-shadow 220ms ease,
+      background-color 220ms ease,
+      border-color 220ms ease;
+    overflow: hidden;
+  }
+
+  .email-card--static {
+    position: relative;
+  }
+
+  .email-card[data-depth='0'] {
+    z-index: 3;
+    cursor: grab;
+    touch-action: none;
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+
+  .email-card[data-depth='0']:active {
+    cursor: grabbing;
+  }
+
+  .email-card[data-depth='1'] {
+    z-index: 2;
+    transform: translate3d(0, 12px, 0) scale(0.955);
+    opacity: 0.88;
+    box-shadow: var(--shadow-card-back);
+    pointer-events: none;
+  }
+
+  .email-card[data-depth='2'] {
+    z-index: 1;
+    transform: translate3d(0, 22px, 0) scale(0.91);
+    opacity: 0.58;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  .email-card[data-depth='hidden'] {
+    z-index: 0;
+    transform: translate3d(0, 26px, 0) scale(0.88);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .email-card.is-dragging {
+    transition: none;
+  }
+
+  .email-card.is-exit-done {
+    transition: transform 340ms var(--ease-editorial), opacity 260ms ease;
+    transform: translate3d(440px, -24px, 0) rotate(14deg) !important;
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  .email-card.is-exit-later {
+    transition: transform 340ms var(--ease-editorial), opacity 260ms ease;
+    transform: translate3d(-440px, -24px, 0) rotate(-14deg) !important;
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  .email-card.is-exit-unsub {
+    transition: transform 340ms var(--ease-editorial), opacity 260ms ease;
+    transform: translate3d(0, 320px, 0) scale(0.92) !important;
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  /* Directional Stamps */
+  .swipe-stamp {
+    position: absolute;
+    top: 1.15rem;
+    z-index: 6;
+    padding: 0.3rem 0.72rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 2px solid currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 60ms linear;
+  }
+
+  .swipe-stamp--done {
+    left: 1.1rem;
+    color: var(--done);
+    background-color: var(--surface);
+    transform: rotate(-10deg);
+  }
+
+  .swipe-stamp--later {
+    right: 1.1rem;
+    color: var(--later);
+    background-color: var(--surface);
+    transform: rotate(10deg);
+  }
+
+  .swipe-stamp--unsub {
+    left: 50%;
+    top: 1.15rem;
+    color: var(--unsub);
+    background-color: var(--surface);
+    transform: translateX(-50%);
+  }
+
+  /* Card Content */
+  .card-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.54rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .priority-badge--human {
+    color: var(--done-text);
+    background-color: var(--done-bg);
+    border-color: var(--done-border);
+  }
+
+  .priority-badge--urgent {
+    color: var(--urgent-text);
+    background-color: var(--urgent-bg);
+    border-color: var(--urgent-border);
+  }
+
+  .priority-badge--replied {
+    color: var(--replied-text);
+    background-color: var(--replied-bg);
+    border-color: var(--replied-border);
+  }
+
+  .priority-badge--muted {
+    color: var(--text-secondary);
+    background-color: transparent;
+    border-color: var(--border);
+  }
+
+  .card-time {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-sender-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .card-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #FAF8F4;
+    letter-spacing: 0.04em;
+  }
+
+  .card-sender-info {
+    min-width: 0;
+  }
+
+  .card-sender-name {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+
+  .card-sender-email {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-divider {
+    height: 1px;
+    background-color: var(--border);
+    width: 100%;
+  }
+
+  .card-subject {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.65rem;
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  .card-body {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.56;
+    color: var(--text-body);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .card-signal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  /* Empty / Inbox Zero State */
+  .inbox-zero-card {
+    position: absolute;
+    inset: 0;
+    background-color: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.75rem;
+    animation: siftorFadeUp 460ms var(--ease-editorial) forwards;
+  }
+
+  .inbox-zero-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background-color: var(--done-bg);
+    border: 1px solid var(--done-border);
+    color: var(--done);
+  }
+
+  .inbox-zero-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    line-height: 1.05;
+    color: var(--text-primary);
+  }
+
+  .inbox-zero-copy {
+    margin: 0 0 0.5rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    max-width: 26ch;
+  }
+
+  /* Toast */
+  .deck-toast-wrap {
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .deck-toast {
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--toast-bg);
+    color: var(--toast-text);
+    border: 1px solid var(--toast-border);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    animation: siftorFadeUp 220ms var(--ease-editorial) forwards;
+  }
+
+  .deck-toast[hidden] {
+    display: none;
+  }
+
+  /* Action Bar */
+  .deck-controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .action-btn {
+    height: 42px;
+    padding-inline: 0.65rem;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .action-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .action-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .action-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+
+  .action-btn--later {
+    color: var(--later-text);
+  }
+
+  .action-btn--later:hover:not(:disabled) {
+    background-color: var(--later-bg);
+    border-color: var(--later-border);
+  }
+
+  .action-btn--undo {
+    width: 42px;
+    padding-inline: 0;
+    color: var(--text-secondary);
+  }
+
+  .action-btn--undo:hover:not(:disabled) {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .action-btn--unsub {
+    color: var(--unsub-text);
+  }
+
+  .action-btn--unsub:hover:not(:disabled) {
+    background-color: var(--unsub-bg);
+    border-color: var(--unsub-border);
+  }
+
+  .action-btn--done {
+    color: var(--done-text);
+  }
+
+  .action-btn--done:hover:not(:disabled) {
+    background-color: var(--done-bg);
+    border-color: var(--done-border);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var stage = document.getElementById('deck-stage');
+    var counter = document.getElementById('deck-counter');
+    var toastEl = document.getElementById('deck-toast');
+    var undoBtn = document.getElementById('deck-undo');
+    var deckRoot = document.getElementById('siftor-deck');
+    if (!stage || !counter || !toastEl || !undoBtn || !deckRoot) return;
+
+    var cardsData = [
+      {
+        id: 'maya',
+        badge: 'Direct Human',
+        tone: 'human',
+        time: '10:42 AM',
+        initials: 'MP',
+        avatarColor: '#2E6F4E',
+        sender: 'Maya Patel',
+        email: 'maya.patel@fastmail.com',
+        subject: 'Dinner Thursday near the park?',
+        body: 'Hey! It feels like ages since we caught up properly. Are you free this Thursday around 7:00 PM? That little ramen place on Alder Street finally opened their heated patio, and they don’t do huge queues midweek.',
+        signal: 'On-device score: Tier 1',
+        hint: 'Drag ← / ↓ / →',
+      },
+      {
+        id: 'otp',
+        badge: 'Urgent · OTP',
+        tone: 'urgent',
+        time: '10:58 AM',
+        initials: 'SV',
+        avatarColor: '#9E3424',
+        sender: 'Signal Vault',
+        email: 'no-reply@auth.signalvault.io',
+        subject: 'Your one-time login code: 482 917',
+        body: 'Use the verification code (OTP) below to finish signing in on your Android device: 482 917. This code expires in 10 minutes. If you didn’t request this sign-in, you can safely ignore this message.',
+        signal: 'Time-sensitive rule match',
+        hint: 'Drag ← / ↓ / →',
+      },
+      {
+        id: 'david',
+        badge: 'Replied Before',
+        tone: 'replied',
+        time: '10:15 AM',
+        initials: 'DC',
+        avatarColor: '#3F5E7A',
+        sender: 'David Chen',
+        email: 'd.chen@harborline.co',
+        subject: 'Quick check on Q1 onboarding checklist',
+        body: 'Product is asking for a quick sanity check on the updated onboarding copy before we lock the release branch at 4:00 PM today. A short reply confirming whether we’re good to ship is plenty.',
+        signal: 'Known reply history',
+        hint: 'Drag ← / ↓ / →',
+      },
+      {
+        id: 'newsletter',
+        badge: 'Newsletter',
+        tone: 'muted',
+        time: '7:30 AM',
+        initials: 'WC',
+        avatarColor: '#4A5866',
+        sender: 'Weekend Compiler',
+        email: 'digest@weekendcompiler.news',
+        subject: 'Issue #184: Local-first apps & calm software',
+        body: 'In this week’s issue: why indie mobile apps are ditching central cloud sync for direct device storage, spring physics curves that feel natural under a thumb, and open-source serif pairings.',
+        signal: 'List-Unsubscribe detected',
+        hint: 'Swipe ↓ to unsub',
+      },
+      {
+        id: 'promo',
+        badge: 'Promotion',
+        tone: 'muted',
+        time: '9:12 AM',
+        initials: 'NG',
+        avatarColor: '#6B655D',
+        sender: 'Northloom Goods',
+        email: 'newsletter@northloom.shop',
+        subject: 'Final hours: 30% off autumn wool overshirts',
+        body: 'Our seasonal sale closes tonight at midnight. Take 30% off heavyweight merino layers, waxed field jackets, and relaxed twill trousers. Use promo code AUTUMN30 at checkout.',
+        signal: 'Bulk sender header',
+        hint: 'Swipe ↓ to unsub',
+      },
+    ];
+
+    var currentIndex = 0;
+    var history = [];
+    var toastTimer = null;
+    var cardElements = [];
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.hidden = false;
+      toastEl.style.animation = 'none';
+      void toastEl.offsetWidth;
+      toastEl.style.animation = '';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.hidden = true;
+      }, 2100);
+    }
+
+    function createCardElement(data) {
+      var el = document.createElement('article');
+      el.className = 'email-card';
+      el.dataset.id = data.id;
+      el.innerHTML =
+        '<span class="swipe-stamp swipe-stamp--done">DONE</span>' +
+        '<span class="swipe-stamp swipe-stamp--later">LATER</span>' +
+        '<span class="swipe-stamp swipe-stamp--unsub">UNSUB</span>' +
+        '<div class="card-meta-row">' +
+        '  <span class="priority-badge priority-badge--' + data.tone + '">' + data.badge + '</span>' +
+        '  <span class="card-time">' + data.time + '</span>' +
+        '</div>' +
+        '<div class="card-sender-row">' +
+        '  <div class="card-avatar" style="background-color:' + data.avatarColor + ';">' + data.initials + '</div>' +
+        '  <div class="card-sender-info">' +
+        '    <p class="card-sender-name">' + data.sender + '</p>' +
+        '    <p class="card-sender-email">' + data.email + '</p>' +
+        '  </div>' +
+        '</div>' +
+        '<div class="card-divider"></div>' +
+        '<h3 class="card-subject">' + data.subject + '</h3>' +
+        '<p class="card-body">' + data.body + '</p>' +
+        '<div class="card-footer">' +
+        '  <span class="card-signal">' + data.signal + '</span>' +
+        '  <span>' + data.hint + '</span>' +
+        '</div>';
+      return el;
+    }
+
+    function createInboxZeroElement() {
+      var el = document.createElement('div');
+      el.className = 'inbox-zero-card';
+      el.innerHTML =
+        '<div class="inbox-zero-icon">' +
+        '  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '    <path d="M20 6L9 17l-5-5"></path>' +
+        '  </svg>' +
+        '</div>' +
+        '<h3 class="inbox-zero-title">Inbox zero.</h3>' +
+        '<p class="inbox-zero-copy">Five emails triaged in seconds—without a single byte leaving your device.</p>' +
+        '<button type="button" class="btn btn-secondary" id="deck-reset-btn">Reset Demo Deck</button>';
+      var resetBtn = el.querySelector('#deck-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          currentIndex = 0;
+          history = [];
+          renderStack();
+          showToast('Demo deck reset');
+        });
+      }
+      return el;
+    }
+
+    function updateMeta() {
+      var remaining = cardsData.length - currentIndex;
+      if (remaining <= 0) {
+        counter.textContent = '0 LEFT';
+      } else {
+        counter.textContent = (currentIndex + 1) + ' / ' + cardsData.length;
+      }
+      undoBtn.disabled = history.length === 0;
+    }
+
+    function updateDepths() {
+      cardElements.forEach(function (el, idx) {
+        var offset = idx - currentIndex;
+        el.classList.remove('is-exit-done', 'is-exit-later', 'is-exit-unsub', 'is-dragging');
+        el.style.transform = '';
+        el.style.opacity = '';
+        resetStamps(el);
+        if (offset < 0) {
+          el.dataset.depth = 'hidden';
+        } else if (offset === 0) {
+          el.dataset.depth = '0';
+        } else if (offset === 1) {
+          el.dataset.depth = '1';
+        } else if (offset === 2) {
+          el.dataset.depth = '2';
+        } else {
+          el.dataset.depth = 'hidden';
+        }
+      });
+
+      var existingZero = stage.querySelector('.inbox-zero-card');
+      if (currentIndex >= cardsData.length) {
+        if (!existingZero) stage.appendChild(createInboxZeroElement());
+      } else if (existingZero) {
+        existingZero.remove();
+      }
+      updateMeta();
+    }
+
+    function resetStamps(el) {
+      el.querySelectorAll('.swipe-stamp').forEach(function (s) {
+        s.style.opacity = '0';
+      });
+    }
+
+    function attachDrag(el, idx) {
+      var startX = 0;
+      var startY = 0;
+      var dx = 0;
+      var dy = 0;
+      var dragging = false;
+      var stampDone = el.querySelector('.swipe-stamp--done');
+      var stampLater = el.querySelector('.swipe-stamp--later');
+      var stampUnsub = el.querySelector('.swipe-stamp--unsub');
+
+      el.addEventListener('pointerdown', function (e) {
+        if (idx !== currentIndex) return;
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        dx = 0;
+        dy = 0;
+        el.classList.add('is-dragging');
+        try {
+          el.setPointerCapture(e.pointerId);
+        } catch (err) {}
+      });
+
+      el.addEventListener('pointermove', function (e) {
+        if (!dragging || idx !== currentIndex) return;
+        dx = e.clientX - startX;
+        dy = e.clientY - startY;
+
+        var rot = Math.max(-14, Math.min(14, dx * 0.045));
+        el.style.transform = 'translate3d(' + dx + 'px, ' + dy + 'px, 0) rotate(' + rot + 'deg)';
+
+        var absX = Math.abs(dx);
+        var absY = Math.abs(dy);
+        if (dy > 20 && absY > absX * 0.9) {
+          var pDown = Math.min(1, (dy - 20) / 85);
+          if (stampUnsub) stampUnsub.style.opacity = String(pDown);
+          if (stampDone) stampDone.style.opacity = '0';
+          if (stampLater) stampLater.style.opacity = '0';
+        } else if (dx > 16) {
+          var pRight = Math.min(1, (dx - 16) / 85);
+          if (stampDone) stampDone.style.opacity = String(pRight);
+          if (stampLater) stampLater.style.opacity = '0';
+          if (stampUnsub) stampUnsub.style.opacity = '0';
+        } else if (dx < -16) {
+          var pLeft = Math.min(1, (-dx - 16) / 85);
+          if (stampLater) stampLater.style.opacity = String(pLeft);
+          if (stampDone) stampDone.style.opacity = '0';
+          if (stampUnsub) stampUnsub.style.opacity = '0';
+        } else {
+          resetStamps(el);
+        }
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('is-dragging');
+
+        var absX = Math.abs(dx);
+        var absY = Math.abs(dy);
+
+        if (dy > 90 && absY > absX * 0.85) {
+          triggerSwipe('unsub');
+        } else if (dx > 92) {
+          triggerSwipe('done');
+        } else if (dx < -92) {
+          triggerSwipe('later');
+        } else {
+          el.style.transform = '';
+          resetStamps(el);
+        }
+      }
+
+      el.addEventListener('pointerup', endDrag);
+      el.addEventListener('pointercancel', endDrag);
+    }
+
+    function triggerSwipe(action) {
+      if (currentIndex >= cardsData.length) return;
+      var data = cardsData[currentIndex];
+      var el = cardElements[currentIndex];
+      if (!el) return;
+
+      var stamp = el.querySelector('.swipe-stamp--' + action);
+      resetStamps(el);
+      if (stamp) stamp.style.opacity = '1';
+
+      el.classList.add('is-exit-' + action);
+      history.push({ index: currentIndex, action: action, sender: data.sender });
+
+      var msg =
+        action === 'done'
+          ? 'Done · Archived ' + data.sender
+          : action === 'later'
+            ? 'Saved for later · ' + data.sender
+            : 'Unsubscribed · ' + data.sender;
+      showToast(msg);
+
+      currentIndex += 1;
+      setTimeout(updateDepths, 170);
+    }
+
+    function undoSwipe() {
+      if (history.length === 0) return;
+      var last = history.pop();
+      currentIndex = last.index;
+      updateDepths();
+      showToast('Restored · ' + last.sender);
+    }
+
+    function renderStack() {
+      stage.innerHTML = '';
+      cardElements = cardsData.map(function (data, idx) {
+        var el = createCardElement(data);
+        attachDrag(el, idx);
+        stage.appendChild(el);
+        return el;
+      });
+      updateDepths();
+    }
+
+    deckRoot.querySelectorAll('[data-action]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var act = btn.getAttribute('data-action');
+        if (act === 'undo') {
+          undoSwipe();
+        } else if (act === 'done' || act === 'later' || act === 'unsub') {
+          triggerSwipe(act);
+        }
+      });
+    });
+
+    renderStack();
+  })();
+</script>

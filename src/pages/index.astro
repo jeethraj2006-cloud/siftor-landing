@@ -1,0 +1,626 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SwipeCardPreview from '../components/SwipeCardPreview.astro';
+
+const apkUrl =
+  'https://github.com/jeethraj2006-cloud/siftor-flutter/releases/latest/download/app-release.apk';
+const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
+---
+
+<BaseLayout
+  title="Siftor — Triage your inbox in seconds, not hours"
+  description="A fast, zero-server, Tinder-style email client for Android. Real humans rise to the top using on-device rules—your emails never leave your phone."
+  canonicalPath="/"
+>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-animate" style="--delay: 40ms;">
+          <span class="eyebrow eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            ANDROID APP · V1.0.0 · OPEN SOURCE
+          </span>
+        </div>
+
+        <h1 class="hero-title hero-animate" style="--delay: 110ms;">
+          Triage your inbox in <em>seconds</em>, not hours.
+        </h1>
+
+        <p class="hero-subtitle hero-animate" style="--delay: 190ms;">
+          A fast, zero-server, Tinder-style email client for Android. Real humans rise to the top
+          using on-device rules—your emails never leave your phone.
+        </p>
+
+        <div class="hero-actions hero-animate" style="--delay: 265ms;">
+          <a href={apkUrl} class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="M7 10l5 5 5-5"></path>
+              <path d="M5 20h14"></path>
+            </svg>
+            Download Android APK
+          </a>
+          <a href={repoUrl} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <p class="hero-meta hero-animate" style="--delay: 330ms;">
+          Direct APK · Demo mode works instantly · Android 7.0+ · Zero backend servers
+        </p>
+      </div>
+
+      <div class="hero-visual paper-grid hero-animate" style="--delay: 220ms;">
+        <SwipeCardPreview />
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Trust Strip -->
+  <section class="trust-strip" aria-label="Core privacy guarantees">
+    <div class="container trust-grid reveal">
+      <div class="trust-item">
+        <span class="trust-kicker">01</span>
+        <span class="trust-label">Zero Backend Servers</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-kicker">02</span>
+        <span class="trust-label">100% On-Device Sorting</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-kicker">03</span>
+        <span class="trust-label">In-Memory OAuth Tokens</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-kicker">04</span>
+        <span class="trust-label">No Ads · No AI Training</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Install Guide -->
+  <section class="section" id="install">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Quick Setup
+        </span>
+        <h2 class="section-title">Install in under a <em>minute</em>.</h2>
+        <p class="section-subtitle">
+          No Play Store waiting line. Grab the signed release APK straight from GitHub Releases and
+          start swiping immediately.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card reveal" style="--reveal-delay: 0ms;">
+          <span class="step-number">01 / DOWNLOAD APK</span>
+          <h3 class="step-title">Fetch the release build</h3>
+          <p class="step-copy">
+            Tap <strong>Download Android APK</strong> above to download the latest
+            <code>app-release.apk</code> directly from GitHub Releases.
+          </p>
+        </article>
+
+        <article class="step-card reveal" style="--reveal-delay: 80ms;">
+          <span class="step-number">02 / ALLOW FROM BROWSER</span>
+          <h3 class="step-title">Approve unknown installs</h3>
+          <p class="step-copy">
+            When Android prompts you, enable <strong>Install unknown apps</strong> for your browser
+            once—standard for direct open-source APKs.
+          </p>
+        </article>
+
+        <article class="step-card reveal" style="--reveal-delay: 160ms;">
+          <span class="step-number">03 / INSTALL &amp; OPEN</span>
+          <h3 class="step-title">Swipe in Demo or Gmail</h3>
+          <p class="step-copy">
+            Open Siftor to explore <strong>Demo Mode</strong> right away with realistic sample
+            threads, or connect Gmail directly from your phone.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Editorial Feature Cards -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          How Siftor Works
+        </span>
+        <h2 class="section-title">Calm triage, built for <em>one thumb</em>.</h2>
+        <p class="section-subtitle">
+          An editorial reading experience paired with crisp gesture physics and transparent,
+          deterministic sorting rules.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card reveal" style="--reveal-delay: 0ms;">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </div>
+          <span class="feature-tag">Gesture Engine</span>
+          <h3 class="feature-title">3-Way Swipe Triage</h3>
+          <p class="feature-copy">
+            Right to Archive (<strong>Done</strong>), Left to Save for <strong>Later</strong>, Down
+            to <strong>Unsubscribe</strong>, plus instant <strong>Undo</strong> and hands-free{' '}
+            <strong>Voice Reply</strong> drafting.
+          </p>
+          <div class="swipe-legend">
+            <span class="legend-chip legend-chip--done">→ Done</span>
+            <span class="legend-chip legend-chip--later">← Later</span>
+            <span class="legend-chip legend-chip--unsub">↓ Unsub</span>
+          </div>
+        </article>
+
+        <article class="feature-card reveal" style="--reveal-delay: 90ms;">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"></path>
+            </svg>
+          </div>
+          <span class="feature-tag">Local Intelligence</span>
+          <h3 class="feature-title">On-Device Human-First Sorting</h3>
+          <p class="feature-copy">
+            Local rule-based <code>EmailPriorityScorer</code> checks sender patterns, reply history,
+            and <code>List-Unsubscribe</code> headers right on your phone—no black-box cloud ML.
+          </p>
+          <div class="feature-foot">Tier 1 Humans &amp; OTPs → Newsletters last</div>
+        </article>
+
+        <article class="feature-card reveal" style="--reveal-delay: 180ms;">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <span class="feature-tag">Architecture</span>
+          <h3 class="feature-title">Zero-Server Privacy</h3>
+          <p class="feature-copy">
+            Emails go straight from Google to your device. No backend servers, no tracking, no
+            selling data, no AI training on your inbox.
+          </p>
+          <div class="feature-foot">
+            <a href="/privacy" class="inline-link">Read the Privacy Policy →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Editorial CTA -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-card reveal">
+        <div class="cta-copy">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Open Source · Free Forever
+          </span>
+          <h2 class="cta-title">Ready to clear the noise?</h2>
+          <p class="cta-subtitle">
+            Download the latest Android release and inspect every line of source code on GitHub.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href={apkUrl} class="btn btn-primary">Download Android APK</a>
+          <a href="/privacy" class="btn btn-secondary">Privacy Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-block: clamp(2.75rem, 6vw, 4.75rem) clamp(3rem, 6vw, 4.75rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 920px) {
+    .hero-grid {
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 3.5rem;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-title {
+    margin: 1.15rem 0 1.05rem;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.85rem, 6.2vw, 4.65rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    max-width: 14ch;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    margin: 0 0 1.85rem;
+    font-size: clamp(1rem, 1.45vw, 1.12rem);
+    line-height: 1.62;
+    color: var(--text-secondary);
+    max-width: 50ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  @media (max-width: 479px) {
+    .hero-actions .btn {
+      width: 100%;
+    }
+  }
+
+  .hero-meta {
+    margin: 1rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+  }
+
+  .hero-visual {
+    padding: clamp(1.35rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background-color: var(--surface-alt);
+  }
+
+  /* Trust Strip */
+  .trust-strip {
+    border-top: 1px solid var(--border);
+    background-color: var(--surface);
+    transition: background-color 220ms ease, border-color 220ms ease;
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+
+  @media (min-width: 820px) {
+    .trust-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 1.15rem 1rem 1.15rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (min-width: 820px) {
+    .trust-item {
+      border-bottom: none;
+      padding: 1.2rem 1.25rem;
+      border-right: 1px solid var(--border);
+    }
+    .trust-item:first-child {
+      padding-left: 0;
+    }
+    .trust-item:last-child {
+      border-right: none;
+    }
+  }
+
+  @media (max-width: 819px) {
+    .trust-item:nth-child(n + 3) {
+      border-bottom: none;
+    }
+    .trust-item:nth-child(even) {
+      padding-left: 1rem;
+      border-left: 1px solid var(--border);
+    }
+  }
+
+  .trust-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .trust-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  /* 3-Step Install Guide */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 780px) {
+    .steps-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  .step-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: border-color 180ms ease, background-color 220ms ease;
+  }
+
+  .step-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .step-number {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    color: var(--accent-text);
+  }
+
+  .step-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.65rem;
+    line-height: 1.12;
+    color: var(--text-primary);
+  }
+
+  .step-copy {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.58;
+    color: var(--text-secondary);
+  }
+
+  .step-copy strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .step-copy code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    padding: 0.1rem 0.35rem;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+  }
+
+  /* Feature Cards */
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 820px) {
+    .features-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  .feature-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.65rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: border-color 180ms ease, transform 220ms var(--ease-editorial), background-color 220ms ease;
+  }
+
+  .feature-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.2rem;
+  }
+
+  .feature-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .feature-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--text-primary);
+  }
+
+  .feature-copy {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+
+  .feature-copy strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .feature-copy code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    padding: 0.08rem 0.32rem;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+  }
+
+  .swipe-legend {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .legend-chip {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+  }
+
+  .legend-chip--done {
+    color: var(--done-text);
+    background-color: var(--done-bg);
+    border-color: var(--done-border);
+  }
+
+  .legend-chip--later {
+    color: var(--later-text);
+    background-color: var(--later-bg);
+    border-color: var(--later-border);
+  }
+
+  .legend-chip--unsub {
+    color: var(--unsub-text);
+    background-color: var(--unsub-bg);
+    border-color: var(--unsub-border);
+  }
+
+  .feature-foot {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+  }
+
+  .inline-link {
+    color: var(--accent-text);
+    transition: opacity 160ms ease;
+  }
+
+  .inline-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Closing CTA */
+  .cta-section {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .cta-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 780px) {
+    .cta-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .cta-title {
+    margin: 0.6rem 0 0.45rem;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.06;
+    color: var(--text-primary);
+  }
+
+  .cta-subtitle {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    max-width: 44ch;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+</style>
