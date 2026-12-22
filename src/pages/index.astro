@@ -5,6 +5,31 @@ import SwipeCardPreview from '../components/SwipeCardPreview.astro';
 const apkUrl =
   'https://github.com/jeethraj2006-cloud/siftor-flutter/releases/latest/download/app-release.apk';
 const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
+const releasesApiUrl =
+  'https://api.github.com/repos/jeethraj2006-cloud/siftor-flutter/releases/latest';
+const fallbackVersion = 'v1.0.7';
+const versionPattern = /^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/i;
+
+let latestVersion = fallbackVersion;
+
+try {
+  const response = await fetch(releasesApiUrl, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'siftor-landing',
+    },
+    signal: AbortSignal.timeout(4000),
+  });
+  if (response.ok) {
+    const data = await response.json();
+    const tag = typeof data?.tag_name === 'string' ? data.tag_name.trim() : '';
+    if (versionPattern.test(tag)) {
+      latestVersion = tag.toLowerCase().startsWith('v') ? tag : `v${tag}`;
+    }
+  }
+} catch {
+  latestVersion = fallbackVersion;
+}
 ---
 
 <BaseLayout
@@ -18,7 +43,7 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
       <div class="hero-copy">
         <div class="hero-animate" style="--delay: 40ms;">
           <span class="eyebrow eyebrow-pill">
-            FOR ANDROID &amp; GMAIL · V1.0.0 · OPEN SOURCE
+            FOR ANDROID &amp; GMAIL · <span id="app-version" class="app-version">{latestVersion}</span> · OPEN SOURCE
           </span>
         </div>
 
@@ -217,6 +242,31 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      var versionEl = document.getElementById('app-version');
+      if (!versionEl || !('fetch' in window)) return;
+
+      var apiUrl =
+        'https://api.github.com/repos/jeethraj2006-cloud/siftor-flutter/releases/latest';
+      var versionPattern = /^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/i;
+
+      fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (data) {
+          if (!data || typeof data.tag_name !== 'string') return;
+          var tag = data.tag_name.trim();
+          if (!versionPattern.test(tag)) return;
+          versionEl.textContent = tag.toLowerCase().startsWith('v') ? tag : 'v' + tag;
+        })
+        .catch(function () {
+          // Keep the built-in fallback version on network/rate-limit errors.
+        });
+    })();
+  </script>
 </BaseLayout>
 
 <style>
@@ -250,6 +300,11 @@ const repoUrl = 'https://github.com/jeethraj2006-cloud/siftor-flutter';
   .hero-animate {
     max-width: 100%;
     min-width: 0;
+  }
+
+  .app-version {
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
   }
 
   .hero-title {
