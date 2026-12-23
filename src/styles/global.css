@@ -311,13 +311,31 @@ button {
 
 .wordmark {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  gap: 0.56rem;
   font-family: var(--font-serif);
   font-size: 1.9rem;
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--text-primary);
   transition: opacity 160ms ease;
+  flex-shrink: 0;
+}
+
+.wordmark-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  display: block;
+}
+
+.wordmark-text {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
 }
 
 .wordmark:hover {
